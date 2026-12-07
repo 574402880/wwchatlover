@@ -35,10 +35,10 @@
         <div class="pl-progress"><div class="pl-fill" id="plFill"></div></div>
         <div class="pl-dots" aria-hidden="true"><i></i><i></i></div>
         <div class="pl-text pl-title">WHATEVERCHAT</div>
-        <div class="pl-text pl-author">†正牌作者「<span class="pl-hl">@26443012097</span>」<br>（xhs）†</div>
-        <div class="pl-text pl-report">如果你玩到的是「<span class="pl-hl">倒卖或二传</span>」<br>的链接</div>
-        <div class="pl-text pl-report2">请举报给我</div>
-        <div class="pl-text pl-warn">我不允许任何形式的照搬、<br>扒源码、倒卖<br>不要盗取我的心血</div>
+        <div class="pl-text pl-author">†源码作者「<span class="pl-hl">@26443012097</span>」<br>（xhs）†</div>
+        <div class="pl-text pl-report">已开源「<span class="pl-hl">愿你天天开心</span>」<br>哦</div>
+        <div class="pl-text pl-report2">bug请放在评论区</div>
+        <div class="pl-text pl-warn">使用愉快、<br>♡<br>⦁𖥦⦁ᐝ</div>
       </div>`;
     document.body.appendChild(layer);
     const fill = document.getElementById('plFill');
