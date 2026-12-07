@@ -1,0 +1,369 @@
+
+.sylvie-app{--black:#171717;--ink:#303030;--mid:#777;--soft:#aaa;--line:#e7e7e7;--paper:#fff;--wash:#f7f7f7;--pill:999px}
+.sylvie-app *{box-sizing:border-box}
+.sylvie-app,.sylvie-app{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif}
+.sylvie-app{overflow-x:hidden;padding-top:25px}
+.sylvie-app button{font:inherit;cursor:pointer;color:inherit}
+.sylvie-app button:focus-visible{outline:2px solid #555;outline-offset:3px}
+.sylvie-app .topbar{height:62px;padding:0 clamp(18px,4vw,56px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ededed;background:#fff;position:relative;z-index:10}
+.sylvie-app .logo{font-size:19px;font-weight:850;letter-spacing:-.09em;color:#171717}
+.sylvie-app .logo span{font-weight:400}
+.sylvie-app .nav{display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:var(--pill);padding:4px;background:#fff}
+.sylvie-app .nav button{height:27px;padding:0 14px;border:0;border-radius:var(--pill);background:transparent;color:#888;font-size:9px}
+.sylvie-app .nav button.active{background:#171717;color:#fff}
+.sylvie-app .top-actions{display:flex;align-items:center;gap:9px}
+.sylvie-app .status{display:flex;align-items:center;gap:7px;font-size:8px;letter-spacing:.13em;color:#888}
+.sylvie-app .status i{width:5px;height:5px;border-radius:50%;background:#171717}
+.sylvie-app .avatar{height:27px;width:27px;border:1px solid #ddd;border-radius:50%;display:grid;place-items:center}
+.sylvie-app .avatar svg{width:13px;height:13px;stroke:#333;fill:none;stroke-width:1.4}
+.sylvie-app .stage-wrap{max-width:1600px;margin:auto;overflow:hidden}
+.sylvie-app .stage{height:min(820px,calc(100vh - 62px));min-height:710px;position:relative;overflow:hidden;background:
+ radial-gradient(ellipse at 50% 51%,#fafafa 0%,rgba(255,255,255,0) 54%),#fff}
+.sylvie-app .heading{position:absolute;z-index:4;top:28px;left:0;right:0;text-align:center;pointer-events:none}
+.sylvie-app .eyebrow{font-size:7px;letter-spacing:.25em;color:#999;font-weight:700}
+.sylvie-app .heading h1{font-size:clamp(25px,3vw,37px);font-weight:620;letter-spacing:-.075em;margin:9px 0 5px;color:#171717}
+.sylvie-app .heading h1.hero-script{font-family:"Chalkboard SE","Segoe Print","Bradley Hand","Comic Sans MS",cursive;font-size:clamp(27px,3.35vw,42px);font-weight:500;font-style:normal;letter-spacing:-.035em;line-height:1.14;text-wrap:balance;color:#202020}
+.sylvie-app .heading p{font-size:9px;color:#929292;margin:0;letter-spacing:.025em}
+.sylvie-app .heading .line{height:1px;width:25px;background:#222;margin:13px auto 0}
+.sylvie-app .tree-art{position:absolute;z-index:1;inset:0;width:100%;height:100%}
+.sylvie-app .tree-art .halo{fill:url(#haloFill)}
+.sylvie-app .tree-art .ground{fill:url(#groundFade)}
+.sylvie-app .tree-art .trunk{fill:url(#trunkGrad)}
+.sylvie-app .tree-art .limb{fill:#2b2b2b}
+.sylvie-app .tree-art .branch{fill:#4a4a4a}
+.sylvie-app .tree-art .twig{fill:#7a7a7a}
+.sylvie-app .tree-art .root{fill:none;stroke:#666;stroke-width:4.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3s 1s ease forwards}
+.sylvie-app .tree-art .root-fine{fill:none;stroke:#aaa;stroke-width:2;stroke-linecap:round}
+.sylvie-app .tree-art .grain{fill:#777;opacity:.4;animation:grain 5s ease-in-out infinite}
+.sylvie-app .tree-art .leaf{fill:#fdfdfd;stroke:#3c3c3c;stroke-width:1;transform-box:fill-box;transform-origin:left center;animation:leaf 7s ease-in-out infinite}
+.sylvie-app .tree-art .leaf-vein{fill:none;stroke:#999;stroke-width:.7;stroke-linecap:round}
+.sylvie-app .tree-art .leaves .leaf:nth-child(3n){animation-delay:-2.3s}
+.sylvie-app .tree-art .leaves .leaf:nth-child(4n){animation-delay:-4.1s}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes leaf{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes grain{0%,100%{opacity:.12}50%{opacity:.55}}
+/* Branch labels use a single monochrome component system. */
+.sylvie-app .node{position:absolute;z-index:5;transform:translateY(-50%);height:43px;min-width:138px;padding:0 12px 0 9px;display:flex;align-items:center;gap:9px;text-align:left;border:1px solid #dcdcdc;border-radius:12px;background:rgba(255,255,255,.97);box-shadow:0 5px 18px rgba(0,0,0,.045);transition:transform .2s,border-color .2s,box-shadow .2s}
+.sylvie-app .node:after{content:"";position:absolute;top:50%;width:8px;height:8px;border:1.2px solid #555;border-radius:50%;background:#fff;transform:translateY(-50%)}
+.sylvie-app .node.left:after{right:-5px}.sylvie-app .node.right:after{left:-5px}
+.sylvie-app .node:hover{transform:translateY(calc(-50% - 3px));border-color:#777;box-shadow:0 9px 22px rgba(0,0,0,.08)}
+.sylvie-app .node.selected{border-color:#222;box-shadow:0 0 0 3px rgba(0,0,0,.055),0 7px 20px rgba(0,0,0,.06)}
+.sylvie-app .node-icon{width:24px;height:24px;flex:none;border:1px solid #dedede;border-radius:8px;display:grid;place-items:center;background:#fff}
+.sylvie-app .node-icon svg{width:13px;height:13px;fill:none;stroke:#222;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sylvie-app .node-label b{display:block;font-size:9px;font-weight:700;color:#222;white-space:nowrap}
+.sylvie-app .node-label small{display:block;margin-top:3px;font-size:6px;letter-spacing:.13em;color:#999;white-space:nowrap}
+.sylvie-app .node-index{margin-left:auto;font-size:7px;color:#999}
+.sylvie-app .node-link{position:absolute;z-index:2;height:1px;background:#888;transform-origin:left center;opacity:.7}
+.sylvie-app .n-world{left:11.4%;top:38%}
+.sylvie-app .n-character{left:30%;top:86%}
+.sylvie-app .n-memory{left:7.5%;top:68%}
+.sylvie-app .n-prompt{left:74%;top:30%}
+.sylvie-app .n-chat{left:80%;top:55%}
+.sylvie-app .n-sticker{left:31.5%;top:55%}
+.sylvie-app .n-library{left:68.5%;top:72%}
+.sylvie-app .n-regex{left:55.5%;top:86%}
+.sylvie-app .root-nav{position:absolute;z-index:5;left:50%;bottom:4.8%;transform:translateX(-50%);display:flex;gap:6px;white-space:nowrap}
+.sylvie-app .root-nav button{height:25px;padding:0 11px;border:1px solid #dedede;border-radius:var(--pill);background:#fff;color:#666;font-size:7px;display:flex;align-items:center;gap:6px}
+.sylvie-app .root-nav svg{width:10px;height:10px;fill:none;stroke:#444;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.sylvie-app .caption{position:absolute;z-index:3;left:3%;bottom:8%;font-size:6px;letter-spacing:.2em;color:#aaa}
+.sylvie-app .caption.right{left:auto;right:3%}
+.sylvie-app .dock{position:absolute;z-index:8;bottom:12px;left:50%;transform:translateX(-50%);width:min(540px,calc(100% - 36px));height:42px;padding:0 7px 0 14px;display:flex;align-items:center;justify-content:space-between;border:1px solid #e3e3e3;border-radius:var(--pill);background:rgba(255,255,255,.97);box-shadow:0 6px 23px rgba(0,0,0,.045)}
+.sylvie-app .dock-status{display:flex;align-items:center;gap:7px;color:#888;font-size:7px;letter-spacing:.1em}
+.sylvie-app .dock-status i{width:5px;height:5px;border-radius:50%;background:#222}
+.sylvie-app .dock-actions{display:flex;gap:5px}
+.sylvie-app .dock-actions button{height:26px;padding:0 11px;border:1px solid #e1e1e1;border-radius:var(--pill);background:#fff;color:#666;font-size:8px}
+.sylvie-app .dock-actions .primary{background:#171717;border-color:#171717;color:#fff}
+.sylvie-app .assistant-fab{position:fixed;z-index:20;right:22px;bottom:20px;height:42px;padding:0 16px 0 8px;display:flex;align-items:center;gap:9px;border:1px solid #d8d8d8;border-radius:var(--pill);background:#fff;box-shadow:0 7px 25px rgba(0,0,0,.1);transition:transform .2s,border-color .2s,box-shadow .2s}
+.sylvie-app .assistant-fab .orb{width:26px;height:26px;border-radius:50%;background:#171717;display:grid;place-items:center}
+.sylvie-app .assistant-fab svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+.sylvie-app .assistant-fab b{font-size:9px;font-weight:650}.sylvie-app .assistant-fab:hover{transform:translateY(-2px);border-color:#999;box-shadow:0 10px 27px rgba(0,0,0,.13)}
+.sylvie-app .toast{position:fixed;z-index:30;left:50%;bottom:77px;transform:translate(-50%,8px);padding:8px 13px;border-radius:var(--pill);background:#171717;color:#fff;font-size:8px;opacity:0;transition:.2s;pointer-events:none;white-space:nowrap}
+.sylvie-app .toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){
+ .sylvie-app .n-world{left:7%}.sylvie-app .n-character{left:23%}.sylvie-app .n-memory{left:2%}.sylvie-app .n-prompt{left:75%}.sylvie-app .n-chat{left:78%}.sylvie-app .n-sticker{left:28%}.sylvie-app .n-library{left:70%}.sylvie-app .n-regex{left:55%}
+ .sylvie-app .stage{min-height:700px}
+ .sylvie-app .node{min-width:119px;height:38px;padding:0 8px;gap:7px}
+}
+@media(max-width:600px){
+ .sylvie-app .topbar{height:56px;padding:0 13px}.sylvie-app .logo{font-size:17px}.sylvie-app .nav{gap:0;padding:3px}.sylvie-app .nav button{height:24px;padding:0 9px;font-size:8px}.sylvie-app .status{display:none}
+ .sylvie-app .stage{height:790px;min-height:790px}
+ .sylvie-app .heading{top:18px}.sylvie-app .heading h1{font-size:25px;margin:8px 0 4px}.sylvie-app .heading h1.hero-script{font-size:clamp(23px,6vw,30px);max-width:94%;margin-left:auto;margin-right:auto;line-height:1.12;letter-spacing:-.03em}.sylvie-app .heading p{font-size:8px}.sylvie-app .heading .line{margin-top:10px}
+ .sylvie-app .tree-art{top:85px;height:680px;width:100%}
+ .sylvie-app .n-world{left:0;top:40%}.sylvie-app .n-character{left:0;top:84%}.sylvie-app .n-memory{left:0;top:69%}
+ .sylvie-app .n-prompt{left:auto;right:0;top:31%}.sylvie-app .n-chat{left:auto;right:0;top:57%}.sylvie-app .n-sticker{left:25%;top:56%}.sylvie-app .n-library{left:auto;right:0;top:77%}.sylvie-app .n-regex{left:auto;right:0;top:84%}
+
+ .sylvie-app .node{height:34px;width:102px;min-width:102px;padding:0 6px;gap:5px;border-radius:10px}
+ .sylvie-app .node-icon{height:20px;width:20px;border-radius:6px}.sylvie-app .node-icon svg{width:11px;height:11px}
+ .sylvie-app .node-label b{font-size:8px}.sylvie-app .node-label small{font-size:5px;margin-top:2px}.sylvie-app .node-index{font-size:6px}
+  .sylvie-app n-character{left:auto;right:calc(100% - 16.41%);top:25.84%}
+ .sylvie-app .caption{bottom:11%;font-size:5px}.sylvie-app .caption.right{display:none}
+ .sylvie-app .dock{bottom:9px;width:calc(100% - 18px);height:38px;padding-left:9px}
+ .sylvie-app .dock-status{font-size:6px;gap:5px}.sylvie-app .dock-actions button{height:23px;padding:0 8px;font-size:7px}
+ .sylvie-app .assistant-fab{right:10px;bottom:57px;height:36px}
+}
+
+/* Branch conversation view */
+.sylvie-app .conversation-screen{position:fixed;inset:0;z-index:40;display:none;flex-direction:column;padding-top:25px;box-sizing:border-box;width:100%;height:100vh;height:100dvh;overflow:hidden;background:#fff;color:#222;overscroll-behavior:contain}
+.sylvie-app .conversation-screen.open{display:flex;animation:conversation-in .24s ease both}
+@keyframes conversation-in{from{opacity:0;transform:scale(.988)}to{opacity:1;transform:scale(1)}}
+.sylvie-app .conversation-topbar{height:62px;flex:none;display:flex;align-items:center;padding:0 clamp(16px,4vw,54px);border-bottom:1px solid #ededed;background:rgba(255,255,255,.97)}
+.sylvie-app .conversation-back{height:32px;padding:0 12px 0 8px;display:flex;align-items:center;gap:8px;border:1px solid #e5e5e5;border-radius:var(--pill);background:#fff;color:#444;font-size:9px}
+.sylvie-app .conversation-back svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sylvie-app .conversation-title{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px}
+.sylvie-app .conversation-title .assistant-mark{width:30px;height:30px;border-radius:50%;background:#171717;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.sylvie-app .conversation-title .assistant-mark svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+.sylvie-app .conversation-title b{display:block;font-size:10px;font-weight:700}
+.sylvie-app .conversation-title small{display:block;margin-top:3px;font-size:6px;letter-spacing:.15em;color:#999}
+.sylvie-app .conversation-layout{min-height:0;flex:1;display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1440px;width:100%;margin:0 auto}
+.sylvie-app .conversation-sidebar{padding:34px 24px;border-right:1px solid #ededed;background:#fcfcfc}
+.sylvie-app .sidebar-kicker{font-size:7px;letter-spacing:.2em;color:#999;font-weight:700}
+.sylvie-app .branch-context-card{margin-top:17px;padding:16px 14px;border:1px solid #e6e6e6;border-radius:14px;background:#fff}
+.sylvie-app .branch-context-card .context-icon{width:28px;height:28px;border:1px solid #e2e2e2;border-radius:9px;display:grid;place-items:center}
+.sylvie-app .branch-context-card .context-icon svg{width:15px;height:15px;fill:none;stroke:#222;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sylvie-app .branch-context-card small{display:block;margin-top:15px;font-size:6px;letter-spacing:.17em;color:#999}
+.sylvie-app .branch-context-card b{display:block;margin-top:6px;font-size:15px;font-weight:650;letter-spacing:-.04em}
+.sylvie-app .branch-context-card p{font-size:8px;line-height:1.8;color:#777;margin:7px 0 0}
+.sylvie-app .context-note{margin-top:22px;display:flex;align-items:flex-start;gap:8px;color:#888;font-size:8px;line-height:1.8}
+.sylvie-app .context-note svg{width:13px;height:13px;flex:none;margin-top:2px;fill:none;stroke:#555;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sylvie-app .conversation-main{min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center}
+.sylvie-app .conversation-scroll{width:min(790px,100%);min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;padding:54px 42px 24px}
+.sylvie-app .conversation-welcome{max-width:560px;margin:0 auto 38px}
+.sylvie-app .welcome-mark{width:38px;height:38px;border:1px solid #dedede;border-radius:13px;display:grid;place-items:center}
+.sylvie-app .welcome-mark svg{width:20px;height:20px;fill:none;stroke:#171717;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+.sylvie-app .welcome-eyebrow{margin-top:17px;font-size:7px;font-weight:700;letter-spacing:.2em;color:#999}
+.sylvie-app .conversation-welcome h2{font-family:"Bodoni 72","Didot","Baskerville","Times New Roman",serif;font-size:clamp(27px,3.3vw,40px);font-weight:400;font-style:italic;letter-spacing:-.045em;line-height:1.16;margin:10px 0 9px;color:#191919}
+.sylvie-app .conversation-welcome h2 span{font-style:normal;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif;font-size:.78em;font-weight:650;letter-spacing:-.05em}
+.sylvie-app .conversation-welcome p{max-width:430px;margin:0;color:#888;font-size:9px;line-height:1.9}
+.sylvie-app .message-stream{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.sylvie-app .assistant-message,.sylvie-app .user-message{display:flex;align-items:flex-start;gap:10px}
+.sylvie-app .message-avatar{width:25px;height:25px;flex:none;border-radius:50%;background:#171717;display:grid;place-items:center}
+.sylvie-app .message-avatar svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.sylvie-app .message-bubble{max-width:calc(100% - 36px);padding:11px 14px;border:1px solid #e8e8e8;border-radius:3px 12px 12px 12px;background:#fff}
+.sylvie-app .message-bubble>span{font-size:7px;color:#999;letter-spacing:.04em}
+.sylvie-app .message-bubble p{font-size:9px;line-height:1.9;color:#555;margin:6px 0 0}
+.sylvie-app .user-message{justify-content:flex-end}
+.sylvie-app .user-message .message-bubble{border-color:#171717;background:#171717;border-radius:12px 3px 12px 12px}
+.sylvie-app .user-message .message-bubble p{color:#fff;margin:0}
+.sylvie-app .conversation-suggestions{max-width:560px;margin:19px auto 0;display:flex;gap:7px;flex-wrap:wrap}
+.sylvie-app .conversation-suggestions button{height:29px;padding:0 11px;border:1px solid #e3e3e3;border-radius:var(--pill);background:#fff;color:#666;font-size:8px;display:flex;align-items:center;gap:7px;transition:.18s}
+.sylvie-app .conversation-suggestions button:hover{border-color:#777;color:#222}
+.sylvie-app .conversation-suggestions svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sylvie-app .conversation-composer-area{width:min(790px,100%);padding:12px 42px 19px}
+.sylvie-app .conversation-composer{min-height:54px;padding:8px 8px 8px 16px;border:1px solid #dedede;border-radius:16px;display:flex;align-items:flex-end;gap:10px;background:#fff;box-shadow:0 5px 22px rgba(0,0,0,.035)}
+.sylvie-app .conversation-composer textarea{flex:1;min-width:0;height:34px;min-height:34px;max-height:120px;resize:none;overflow-y:hidden;border:0;outline:0;background:transparent;color:#333;font:inherit;font-size:9px;line-height:1.7;padding:7px 0}
+.sylvie-app .conversation-composer textarea::placeholder{color:#aaa}
+.sylvie-app .conversation-send{width:32px;height:32px;flex:none;border:0;border-radius:10px;background:#171717;color:#fff;display:grid;place-items:center}
+.sylvie-app .conversation-send svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sylvie-app .composer-caption{text-align:center;margin-top:9px;font-size:6px;letter-spacing:.14em;color:#aaa}
+.sylvie-app .assistant-fab .orb svg,.sylvie-app .conversation-title .assistant-mark svg,.sylvie-app .welcome-mark svg,.sylvie-app .message-avatar svg{overflow:visible}
+@media(max-width:760px){
+ .sylvie-app .conversation-topbar{height:56px;padding:0 13px}
+ .sylvie-app .conversation-title{position:static;transform:none;margin-left:auto;margin-right:auto}
+ .sylvie-app .conversation-layout{display:flex;flex-direction:column}
+ .sylvie-app .conversation-sidebar{padding:12px 15px;border-right:0;border-bottom:1px solid #ededed;background:#fff}
+ .sylvie-app .sidebar-kicker{display:none}
+ .sylvie-app .branch-context-card{margin:0;padding:9px 11px;display:grid;grid-template-columns:28px 1fr;column-gap:10px;align-items:center}
+ .sylvie-app .branch-context-card .context-icon{grid-row:span 2}
+ .sylvie-app .branch-context-card small{margin:0}
+ .sylvie-app .branch-context-card b{margin-top:3px;font-size:12px}
+ .sylvie-app .branch-context-card p,.sylvie-app .context-note{display:none}
+ .sylvie-app .conversation-scroll{padding:28px 18px 18px}
+ .sylvie-app .conversation-welcome{margin-bottom:25px}
+ .sylvie-app .conversation-welcome h2{font-size:30px}
+ .sylvie-app .conversation-composer-area{padding:9px 13px 14px}
+ .sylvie-app .conversation-suggestions{gap:5px}
+ .sylvie-app .conversation-suggestions button{font-size:7px;padding:0 9px}
+}
+
+@media(prefers-reduced-motion:reduce){.sylvie-app *,.sylvie-app *:before,.sylvie-app *:after{animation:none!important;transition:none!important}}
+
+
+/* Sylvie app integration: keep the original preview layout inside Whatever's app window. */
+.app-window .app-content:has(.sylvie-app-host) {
+  display: block !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  overflow: hidden !important;
+  color: initial !important;
+  font-size: initial !important;
+  min-height: 0 !important;
+}
+.app-window .app-content:has(.sylvie-app-host) p { display: block !important; }
+.app-window .app-content:has(.sylvie-app-host) span:not([class]) { display: inline !important; }
+.sylvie-app-host, .sylvie-app, .sylvie-shell {
+  width: 100%; height: 100%; min-width: 0; min-height: 0;
+}
+.sylvie-app-host { flex: 1 1 auto; align-self: stretch; overflow: hidden; }
+.sylvie-app {
+  --black:#171717; --ink:#303030; --mid:#777; --soft:#aaa; --line:#e7e7e7;
+  --paper:#fff; --wash:#f7f7f7; --pill:999px;
+  position: relative; display: flex; flex-direction: column;
+  box-sizing: border-box; width:100%; height:100%; min-height:0; min-width:0;
+  padding:0; margin:0; overflow:hidden; background:#fff; color:#303030;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+  isolation:isolate;
+}
+.sylvie-app, .sylvie-app * { box-sizing: border-box; }
+.sylvie-app .sylvie-shell { position:relative; display:flex; flex-direction:column; overflow:hidden; }
+.sylvie-app .topbar { flex:0 0 62px; }
+.sylvie-app .stage-wrap { flex:1 1 auto; height:0; min-height:0; overflow:hidden; }
+.sylvie-app .stage { height:100%; min-height:0; }
+.sylvie-app .conversation-screen { position:absolute; inset:0; width:100%; height:100%; min-height:0; padding-top:0; }
+.sylvie-app .assistant-fab { position:absolute; }
+.sylvie-app .toast { position:absolute; }
+.sylvie-app .conversation-topbar { flex:0 0 62px; }
+.sylvie-app .conversation-layout { min-height:0; height:0; flex:1 1 auto; }
+.sylvie-app .conversation-main { min-height:0; }
+.sylvie-app .conversation-scroll { min-height:0; }
+.sylvie-app .conversation-composer-area { flex:none; }
+.sylvie-app .conversation-welcome p,
+.sylvie-app .branch-context-card p,
+.sylvie-app .heading p { display:block !important; }
+.sylvie-app .message-bubble p { display:block !important; }
+.sylvie-app .sylvie-lock {
+  position:absolute; inset:0; z-index:100; display:flex; align-items:center; justify-content:center;
+  padding:24px; background:#fff; color:#171717;
+}
+.sylvie-app .sylvie-lock[hidden], .sylvie-app .sylvie-shell[hidden] { display:none !important; }
+.sylvie-app .sylvie-lock-card {
+  width:min(100%,320px); padding:30px 24px 24px; border:1px solid #e7e7e7;
+  border-radius:25px; background:#fff; box-shadow:0 16px 48px rgba(0,0,0,.055);
+  display:flex; flex-direction:column; align-items:center; gap:13px; text-align:center;
+}
+.sylvie-app .sylvie-lock-mark { width:42px; height:42px; border-radius:50%; display:grid; place-items:center; background:#171717; color:#fff; }
+.sylvie-app .sylvie-lock-mark svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; }
+.sylvie-app .sylvie-lock-title { margin:0; font-size:20px; font-weight:650; letter-spacing:-.04em; }
+.sylvie-app .sylvie-lock-sub { margin:0; color:#92929b; font-size:11px; line-height:1.65; }
+.sylvie-app .sylvie-lock-form { width:100%; display:flex; flex-direction:column; gap:10px; }
+.sylvie-app .sylvie-lock-input { width:100%; height:44px; border:1px solid #e3e3e7; border-radius:999px; background:#fafafa; padding:0 16px; color:#171717; font-size:15px; text-align:center; letter-spacing:.24em; outline:none; }
+.sylvie-app .sylvie-lock-input:focus { border-color:#777; background:#fff; }
+.sylvie-app .sylvie-lock-submit { width:100%; height:43px; border:0; border-radius:999px; background:#171717; color:#fff; font-size:12px; font-weight:650; }
+.sylvie-app .sylvie-lock-error { min-height:16px; color:#8b4545; font-size:10px; }
+.sylvie-app .sylvie-lock-card.is-shaking { animation:sylvie-lock-shake .28s ease; }
+@keyframes sylvie-lock-shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+.sylvie-app .message-bubble { position:relative; }
+.sylvie-app .sylvie-fav-btn { float:right; width:23px; height:23px; margin:-4px -5px 2px 8px; border:0; border-radius:50%; background:transparent; color:#aaa; display:grid; place-items:center; padding:0; }
+.sylvie-app .sylvie-fav-btn svg { width:13px; height:13px; fill:none; stroke:currentColor; stroke-width:1.4; }
+.sylvie-app .sylvie-fav-btn.is-saved { color:#171717; }
+.sylvie-app .sylvie-fav-btn.is-saved svg { fill:#171717; }
+.sylvie-app .sylvie-confirm-card { margin-top:8px; padding:12px; border:1px solid #e5e5e5; border-radius:14px; background:#fafafa; }
+.sylvie-app .sylvie-confirm-title { display:block; margin-bottom:5px; color:#222; font-size:11px; font-weight:700; }
+.sylvie-app .sylvie-confirm-desc { margin:0 0 10px !important; color:#777; font-size:10px; line-height:1.6; white-space:pre-wrap; }
+.sylvie-app .sylvie-confirm-actions { display:flex; justify-content:flex-end; gap:6px; }
+.sylvie-app .sylvie-confirm-actions button { min-height:28px; padding:0 12px; border:1px solid #ddd; border-radius:999px; background:#fff; color:#555; font-size:10px; }
+.sylvie-app .sylvie-confirm-actions button.primary { background:#171717; border-color:#171717; color:#fff; }
+.sylvie-app .sylvie-confirm-status { color:#777; font-size:10px; }
+.sylvie-app .sylvie-panel-mask { position:absolute; inset:0; z-index:60; display:flex; align-items:flex-end; justify-content:center; padding:14px; background:rgba(0,0,0,.18); backdrop-filter:blur(7px); -webkit-backdrop-filter:blur(7px); }
+.sylvie-app .sylvie-panel-card { width:min(100%,520px); max-height:min(76%,560px); display:flex; flex-direction:column; overflow:hidden; border:1px solid #e8e8e8; border-radius:22px; background:#fff; box-shadow:0 18px 55px rgba(0,0,0,.12); }
+.sylvie-app .sylvie-panel-head { flex:none; display:flex; align-items:center; gap:10px; padding:15px 17px; border-bottom:1px solid #eee; }
+.sylvie-app .sylvie-panel-head strong { font-size:13px; font-weight:650; }
+.sylvie-app .sylvie-panel-close { margin-left:auto; width:28px; height:28px; border:1px solid #e5e5e5; border-radius:50%; background:#fff; color:#555; font-size:15px; }
+.sylvie-app .sylvie-panel-list { overflow:auto; padding:8px 12px 14px; }
+.sylvie-app .sylvie-panel-item { width:100%; display:block; padding:11px 9px; border:0; border-bottom:1px solid #f0f0f0; background:#fff; text-align:left; color:#333; }
+.sylvie-app .sylvie-panel-item b { display:block; font-size:11px; font-weight:650; line-height:1.5; }
+.sylvie-app .sylvie-panel-item small { display:block; margin-top:4px; color:#999; font-size:9px; line-height:1.5; }
+.sylvie-app .sylvie-panel-empty { padding:26px 12px; color:#999; font-size:11px; text-align:center; }
+.sylvie-app .sylvie-tool-note { color:#999; font-size:9px; line-height:1.5; }
+@media(max-width:600px) {
+  .sylvie-app .stage { height:100%; min-height:0; }
+  .sylvie-app .conversation-layout { display:flex; flex-direction:column; }
+  .sylvie-app .conversation-sidebar { flex:none; }
+  .sylvie-app .conversation-main { flex:1 1 auto; }
+  .sylvie-app .conversation-screen { padding-top:0; }
+}
+
+/* SYLVIE_LAYOUT_BACKEND_V3 */
+/* Restore the app shell sizing so the knowledge tree has a real viewport. */
+.sylvie-app .sylvie-shell {
+  flex: 1 1 auto !important;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+.sylvie-app .stage-wrap {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.sylvie-app .stage {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+/* Move the main knowledge-tree top bar only; do not enlarge the app. */
+.sylvie-app .topbar {
+  transform: translateY(25px);
+  position: relative;
+  z-index: 10;
+}
+
+/* Move the conversation header down inside the existing viewport. */
+.sylvie-app .conversation-screen {
+  height: 100% !important;
+  padding-top: 25px !important;
+  box-sizing: border-box;
+}
+
+/* Keep branch-card text horizontal and prevent a narrow text column. */
+.sylvie-app .branch-context-card,
+.sylvie-app .branch-context-card * {
+  box-sizing: border-box;
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed;
+}
+.sylvie-app .branch-context-card {
+  width: 100%;
+  min-width: 0;
+}
+.sylvie-app .branch-context-card > small,
+.sylvie-app .branch-context-card > b,
+.sylvie-app .branch-context-card > p {
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .sylvie-app .conversation-sidebar {
+    width: 100%;
+    min-width: 0;
+  }
+  .sylvie-app .branch-context-card {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    align-items: center;
+  }
+  .sylvie-app .branch-context-card .context-icon {
+    grid-column: 1;
+    grid-row: 1 / 4;
+  }
+  .sylvie-app .branch-context-card > small {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .sylvie-app .branch-context-card > b {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .sylvie-app .branch-context-card > p {
+    grid-column: 2;
+    grid-row: 3;
+  }
+}
+
+/* SYLVIE_TREE_EXIT_V1 */
+.sylvie-app .tree-art { transform: translateY(-14px); }
+.sylvie-app .node { margin-top: -14px; }
+.sylvie-app .topbar-brand { display:flex; align-items:center; gap:10px; flex:0 0 auto; min-width:0; }
+.sylvie-app .sylvie-exit { width:32px; height:32px; flex:0 0 32px; display:grid; place-items:center; padding:0; border:1px solid #e3e3e3; border-radius:50%; background:#fff; color:#333; transition:background .18s,border-color .18s,transform .18s; }
+.sylvie-app .sylvie-exit svg { width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.sylvie-app .sylvie-exit:hover { border-color:#aaa; background:#f7f7f7; }
+.sylvie-app .sylvie-exit:active { transform:scale(.94); }
+@media(max-width:600px) { .sylvie-app .topbar-brand { gap:7px; } .sylvie-app .sylvie-exit { width:29px; height:29px; flex-basis:29px; } .sylvie-app .topbar { gap:7px; } }

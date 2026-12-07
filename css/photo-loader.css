@@ -1,0 +1,196 @@
+/* =====================================================================
+   本体开头 · 加载界面样式（ovo 背景 + 灰框文字 + 进度条）
+
+   怎么调位置：所有位置都是「占整张图的百分比」，
+   图是 2016 × 4094，灰框大约在：左 22.7% ～ 右 77.6%，上 60% ～ 下 94.5%。
+   改下面的数字，保存后刷新就能看到效果。
+   ===================================================================== */
+
+/* 字体：otf 文件夹里的 edited_font.ttf
+   注意：这个路径是相对于 css 文件的，所以写成 ../otf/…
+   如果你的字体文件放在别处，改这一行的路径就行。 */
+@font-face{
+  font-family: 'EditedFont';
+  src: url('../otf/edited_font.ttf') format('truetype');
+  font-display: block;
+}
+
+.pl-overlay{
+  position: fixed; inset: 0; z-index: 2147483000;
+  background: #ffffff;
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity .7s ease, visibility .7s ease;
+}
+.pl-overlay.pl-hide{ opacity: 0; visibility: hidden; pointer-events: none; }
+
+/* 舞台：和图片同样的比例（2016 : 4094），铺满屏幕但不变形 */
+.pl-stage{
+  position: relative;
+  width: min(100vw, calc(100vh * 2016 / 4094));
+  aspect-ratio: 2016 / 4094;
+  container-type: inline-size;       /* 让文字大小可以用 cqw（按舞台宽度缩放） */
+  overflow: hidden;
+  --text-left: 24%;                  /* 灰框里文字的左边位置 */
+  --text-width: 52%;                 /* 灰框里文字区域的宽度（灰框大约 55%） */
+  --text-color: #3d3d44;             /* 普通字：深灰 */
+  --text-dark: #111116;              /* 「」里的字：更深 */
+}
+
+/* 背景图：ovo.png，整张铺满舞台 */
+.pl-bg{
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; display: block;
+  opacity: 0; animation: plFade 1s ease .05s forwards;
+}
+
+/* --------------------------------------------------------------- 
+   进度条：灰框的左上角，往上往左一点
+   --bar-left  ：左右（数字变大往右）
+   --bar-top   ：上下（数字变小往上）
+   --bar-width ：长度
+   --------------------------------------------------------------- */
+.pl-progress{
+  position: absolute;
+  left: 18%;                         /* ← 进度条左边位置 */
+  top: 57%;                          /* ← 进度条上下位置 */
+  width: 18%;                        /* ← 进度条长度 */
+  height: 0.3cqw; min-height: 2px;   /* ← 粗细 */
+  background: rgba(60,60,68,.14);
+  border-radius: 999px; overflow: hidden;
+  opacity: 0; animation: plFade .8s ease .4s forwards;
+}
+.pl-fill{
+  position: relative; overflow: hidden;
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, #8a8a92 0%, #2a2a30 100%);
+  transition: width 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* 进度条上流动的高光：一直在走，让人看到还在加载 */
+.pl-fill::after{
+  content: ""; position: absolute; top: 0; bottom: 0; left: -45%; width: 45%;
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(255,255,255,0));
+  animation: pl-shimmer 1.6s ease-in-out infinite;
+}
+@keyframes pl-shimmer{ from{ left: -45%; } to{ left: 100%; } }
+
+/* --------------------------------------------------------------- 
+   文字：标题、作者、举报、警告
+   每一行都有自己的「上下位置」（--xxx-top），改它就能挪这一行
+   --------------------------------------------------------------- */
+.pl-text{
+  position: absolute; left: var(--text-left); width: var(--text-width);
+  text-align: center; color: var(--text-color);
+  font-family: 'EditedFont', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+  opacity: 0; animation: plFade .9s ease forwards;
+}
+
+/* 标题 WHATEVERCHAT：大一点 */
+.pl-title{
+  top: 63%;                          /* ← 标题上下位置 */
+  font-size: 5.4cqw;                 /* ← 标题大小 */
+  font-weight: 700; letter-spacing: .12em;
+  white-space: nowrap;
+  color: #2a2a31;
+  animation-delay: .25s;
+}
+
+/* 作者那一行 */
+.pl-author{
+  top: 69.5%;                        /* ← 上下位置（两行） */
+  font-size: 3.6cqw; line-height: 1.4; white-space: nowrap;
+}
+
+/* 举报那一行（倒卖或二传 的链接） */
+.pl-report{
+  top: 75.5%;                        /* ← 上下位置（两行） */
+  font-size: 3.6cqw; line-height: 1.4; white-space: nowrap;
+}
+
+/* 请举报给我 */
+.pl-report2{
+  top: 81.2%;                        /* ← 上下位置 */
+  font-size: 3.6cqw; line-height: 1.4; white-space: nowrap;
+}
+
+/* 「」里的字：更深 */
+.pl-hl{ color: var(--text-dark); font-weight: 700; }
+
+/* 警告：底部淡粉色渐变，从下往上淡出 */
+.pl-warn{
+  top: 84.2%;                        /* ← 警告上下位置（三行） */
+  font-size: 3.6cqw; line-height: 1.4; white-space: nowrap;
+  /* 字本身的渐变：底部淡粉色，往上渐变成深灰 */
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  background: linear-gradient(to top,
+              #f28fb0 0%,
+              #f7b3c7 30%,
+              #8a7880 68%,
+              #3d3d44 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* 整屏淡出（加载完成后） */
+@keyframes plFade{ from{ opacity: 0; } to{ opacity: 1; } }
+
+/* ===== 进度条右边两个小圆点：慢速闪动 + 轻微跳起 =====
+   位置：left 紧跟在进度条右边（进度条 left 18% + width 18% = 36%，这里 36% + 1.2cqw）
+   上下：top 与进度条对齐；大小：改 width/height；速度：改 animation 的 3s（越大越慢）；跳起高度：改 -0.5cqw */
+.pl-dots{
+  position: absolute; left: calc(36% + 1.2cqw); top: 57%; transform: translateY(-50%);
+  display: flex; align-items: center; gap: 0.6cqw; opacity: 0; animation: plFade .8s ease .4s forwards;
+}
+.pl-dots i{
+  display: block; width: 0.35cqw; height: 0.35cqw; min-width: 2px; min-height: 2px; border-radius: 50%;
+  background: #3e4550; animation: pl-glow 3s ease-in-out infinite;
+}
+.pl-dots i:nth-child(2){ animation-delay: 1.5s; }
+@keyframes pl-glow{
+  0%, 100%{ opacity: .15; transform: translateY(0); }
+  25%     { opacity: .45; transform: translateY(-0.25cqw); }
+  40%     { opacity: .3;  transform: translateY(0); }
+  60%     { opacity: 1;   transform: translateY(-0.5cqw); }
+  80%     { opacity: .35; transform: translateY(0); }
+}
+
+/* =====================================================================
+   小圆点备选动画（两个点）
+   用法：把 <div class="pl-dots"> 换成下面任一个 class（pl-dots 要保留）
+     pl-dots pl-dots--orig  原来的左右流动（对比用）
+     pl-dots pl-dots--a     呼吸滑动：左右流动 + 大小一起变
+     pl-dots pl-dots--b     交替弹跳：两个点一上一下轮流跳
+     pl-dots pl-dots--c     渐隐接力：一个亮起时另一个暗下，原地呼吸
+   ===================================================================== */
+.pl-dots--orig i{ animation: pl-flow 1.2s ease-in-out infinite; }
+.pl-dots--orig i:nth-child(2){ animation-delay: .25s; }
+@keyframes pl-flow{
+  0%, 100%{ opacity: .2; transform: translateX(0); }
+  50%{ opacity: 1; transform: translateX(0.9cqw); }
+}
+
+.pl-dots--a i{ animation: pl-breathe 1.2s ease-in-out infinite; }
+.pl-dots--a i:nth-child(2){ animation-delay: .25s; }
+@keyframes pl-breathe{
+  0%, 100%{ opacity: .2; transform: translateX(0) scale(.7); }
+  50%{ opacity: 1; transform: translateX(0.9cqw) scale(1.2); }
+}
+
+.pl-dots--b i{ animation: pl-hop 1s cubic-bezier(.45,0,.55,1) infinite; }
+.pl-dots--b i:nth-child(2){ animation-delay: .5s; }
+@keyframes pl-hop{
+  0%, 100%{ opacity: .35; transform: translateY(0); }
+  25%{ opacity: 1; transform: translateY(-0.9cqw); }
+  50%{ opacity: .35; transform: translateY(0); }
+}
+
+.pl-dots--c i{ animation: pl-handoff 1.6s ease-in-out infinite; }
+.pl-dots--c i:nth-child(2){ animation-delay: .8s; }
+@keyframes pl-handoff{
+  0%, 100%{ opacity: .25; transform: scale(.8); }
+  50%{ opacity: 1; transform: scale(1.15); }
+}
+
+/* 备选：和默认相同的闪动跳起（需要时可以单独挂在 .pl-dots 上） */
+.pl-dots--d i{ animation: pl-glow 3s ease-in-out infinite; }
+.pl-dots--d i:nth-child(2){ animation-delay: 1.5s; }

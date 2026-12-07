@@ -1,0 +1,597 @@
+/* Sylvie interactions and customization controls. Scoped to Sylvie only. */
+/* The 5px increase applies to the existing 25px safe-area offset, not page height. */
+.sylvie-app .topbar {
+  transform: translateY(30px);
+}
+.sylvie-app .conversation-screen {
+  height: 100% !important;
+  padding-top: 30px !important;
+}
+
+/* Reveal the original ink-tree from its roots upward without replacing its SVG. */
+.sylvie-app .tree-art {
+  transform: translateY(-23px);
+  animation: sylvie-tree-rise 1.7s cubic-bezier(.22,.85,.23,1) both;
+  will-change: clip-path, opacity;
+}
+@keyframes sylvie-tree-rise {
+  0% { opacity: .18; clip-path: inset(100% 0 0); }
+  16% { opacity: 1; }
+  100% { opacity: 1; clip-path: inset(0 0 0); }
+}
+.sylvie-app .stage .node {
+  animation: sylvie-node-bloom .52s cubic-bezier(.18,.8,.22,1.1) both;
+}
+@keyframes sylvie-node-bloom {
+  from { opacity: 0; filter: blur(2px); clip-path: inset(100% 0 0); }
+  to { opacity: 1; filter: none; clip-path: inset(0); }
+}
+.sylvie-app .stage .n-world { animation-delay: .75s; }
+.sylvie-app .stage .n-character { animation-delay: 1.15s; }
+.sylvie-app .stage .n-memory { animation-delay: .93s; }
+.sylvie-app .stage .n-prompt { animation-delay: 1.06s; }
+.sylvie-app .stage .n-chat { animation-delay: 1.31s; }
+.sylvie-app .stage .n-sticker { animation-delay: 1.22s; }
+.sylvie-app .stage .n-library { animation-delay: 1.48s; }
+.sylvie-app .stage .n-regex { animation-delay: 1.62s; }
+
+/* Four compact root shortcuts share one row even on a narrow phone. */
+.sylvie-app .root-nav { max-width: calc(100% - 12px); overflow-x: auto; scrollbar-width: none; }
+.sylvie-app .root-nav::-webkit-scrollbar { display: none; }
+.sylvie-app .root-nav button { flex: 0 0 auto; }
+.sylvie-app .root-nav button[data-root="CSS 美化"] { border-color: #a1a1a1; color: #222; }
+
+/* Readable, safe text formatting: no model-authored HTML is inserted. */
+.sylvie-app .message-bubble .sylvie-reading {
+  min-width: 0; color: #393939; font-size: 12px; line-height: 1.9;
+  letter-spacing: .01em; overflow-wrap: anywhere; word-break: normal;
+  white-space: normal;
+}
+.sylvie-app .user-message .sylvie-reading { color: #fff; }
+.sylvie-app .sylvie-rich-paragraph { margin: 0 0 11px; line-height: inherit; }
+.sylvie-app .sylvie-rich-paragraph:last-child { margin-bottom: 0; }
+.sylvie-app .sylvie-rich-heading {
+  margin: 12px 0 6px; font-size: 1.12em; font-weight: 700;
+  color: inherit; letter-spacing: -.025em;
+}
+.sylvie-app .sylvie-rich-heading:first-child { margin-top: 0; }
+.sylvie-app .sylvie-reading strong { color: inherit; font-weight: 720; }
+.sylvie-app .sylvie-reading mark {
+  border-radius: 4px; padding: 0 3px; background: #efede4;
+  color: #292929; font-weight: 620; box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.sylvie-app .user-message .sylvie-reading mark { background: #e5e3dc; color: #202020; }
+.sylvie-app .sylvie-reading code {
+  padding: 2px 5px; border-radius: 5px; background: #f4f4f4;
+  font-size: .9em; color: #3c3c3c; overflow-wrap: anywhere;
+}
+.sylvie-app .sylvie-rich-list-item {
+  display: grid; grid-template-columns: minmax(15px, auto) minmax(0, 1fr);
+  gap: 6px; margin: 4px 0 7px; align-items: start;
+}
+.sylvie-app .sylvie-rich-list-dot { color: #888; }
+
+/* Three-dot feedback stays within the flex viewport above the composer. */
+.sylvie-app .sylvie-thinking {
+  flex: none; display: flex; align-items: center; justify-content: flex-start;
+  gap: 10px; align-self: center; width: min(790px, 100%);
+  padding: 6px 42px 8px; color: #838383; font-size: 10px;
+}
+.sylvie-app .sylvie-thinking[hidden],
+.sylvie-app .sylvie-message-selection[hidden],
+.sylvie-app .sylvie-panel-batch[hidden] { display: none !important; }
+.sylvie-app .sylvie-thinking-dots { display: inline-flex; gap: 4px; align-items: center; }
+.sylvie-app .sylvie-thinking-dots i {
+  display: block; width: 5px; height: 5px; border-radius: 50%;
+  background: #666; animation: sylvie-thinking-pulse 1s ease-in-out infinite;
+}
+.sylvie-app .sylvie-thinking-dots i:nth-child(2) { animation-delay: .16s; }
+.sylvie-app .sylvie-thinking-dots i:nth-child(3) { animation-delay: .32s; }
+@keyframes sylvie-thinking-pulse {
+  0%, 65%, 100% { opacity: .3; transform: translateY(0); }
+  33% { opacity: 1; transform: translateY(-3px); }
+}
+
+/* Long-press multi-selection never changes the source applications' records. */
+.sylvie-app .sylvie-message-selectable { border-radius: 13px; }
+.sylvie-app .sylvie-message-selectable.is-selected {
+  outline: 1px solid #555; outline-offset: 4px; background: #f8f8f8;
+}
+.sylvie-app .sylvie-message-selection,
+.sylvie-app .sylvie-panel-batch {
+  flex: none; display: flex; align-items: center; gap: 6px;
+  flex-wrap: wrap; padding: 9px 14px; border-top: 1px solid #eee;
+  background: #fff; color: #555; font-size: 10px;
+}
+.sylvie-app .sylvie-message-selection { width: min(790px, 100%); align-self: center; }
+.sylvie-app .sylvie-panel-batch { margin-top: auto; }
+.sylvie-app .sylvie-selection-label,
+.sylvie-app .sylvie-batch-count { margin-right: auto; font-size: 10px; white-space: nowrap; }
+.sylvie-app .sylvie-message-selection button,
+.sylvie-app .sylvie-panel-batch button,
+.sylvie-app .sylvie-panel-select,
+.sylvie-app .sylvie-dialog-actions button {
+  min-height: 29px; padding: 0 11px; border: 1px solid #dedede;
+  border-radius: 999px; background: #fff; color: #333; font-size: 10px;
+}
+.sylvie-app .sylvie-message-selection button:disabled,
+.sylvie-app .sylvie-panel-batch button:disabled { opacity: .35; }
+.sylvie-app .sylvie-message-selection .danger,
+.sylvie-app .sylvie-panel-batch .danger { border-color: #d8b6b6; color: #a05050; }
+.sylvie-app .sylvie-panel-select { margin-left: auto; }
+.sylvie-app .sylvie-panel-close { flex: none; font-size: 9px; }
+.sylvie-app .sylvie-panel-item {
+  touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+.sylvie-app .sylvie-panel-item.is-selected {
+  background: #f0f0f0; outline: 1px solid #c7c7c7; border-radius: 12px;
+}
+.sylvie-app .sylvie-preview-card { min-height: 0; }
+.sylvie-app .branch-context-card > p { grid-column: 2; min-width: 0; overflow-wrap: anywhere; }
+.sylvie-app .sylvie-preview-body {
+  overflow: auto; min-height: 0; flex: 1 1 auto; padding: 19px 20px;
+  font-size: 12px; line-height: 1.9; overflow-wrap: anywhere;
+}
+.sylvie-app .sylvie-editor-card { width: min(100%, 560px); }
+.sylvie-app .sylvie-editor-input {
+  display: block; box-sizing: border-box; flex: 1 1 auto; min-height: 150px;
+  width: calc(100% - 32px); max-height: 55vh; margin: 16px; padding: 13px 14px;
+  border: 1px solid #e4e4e4; border-radius: 13px; outline: none;
+  resize: vertical; background: #fcfcfc; color: #303030;
+  font: 11px/1.8 ui-monospace, SFMono-Regular, Consolas, monospace;
+  overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.sylvie-app .sylvie-editor-input:focus { border-color: #999; }
+.sylvie-app .sylvie-css-input { min-height: 200px; }
+.sylvie-app .sylvie-editor-note { display: block; padding: 0 18px; color: #888; font-size: 10px; }
+.sylvie-app .sylvie-dialog-description {
+  margin: 13px 18px 0; font-size: 10px; color: #777;
+  line-height: 1.7; overflow-wrap: anywhere; white-space: pre-wrap;
+}
+.sylvie-app .sylvie-dialog-actions {
+  display: flex; flex: none; gap: 8px; justify-content: flex-end;
+  padding: 13px 16px 16px; flex-wrap: wrap;
+}
+.sylvie-app .sylvie-dialog-actions .primary {
+  background: #171717; border-color: #171717; color: #fff;
+}
+
+@media (max-width: 760px) {
+  .sylvie-app .sylvie-thinking { padding-left: 18px; padding-right: 18px; }
+  .sylvie-app .sylvie-message-selection { padding: 8px 12px; }
+  .sylvie-app .sylvie-panel-card { max-height: min(84%, 640px); }
+  .sylvie-app .root-nav { bottom: 7%; }
+  .sylvie-app .root-nav button { padding: 0 7px; font-size: 7px; }
+  /* The assistant is already accessible from the main nav and Dock. */
+  .sylvie-app .assistant-fab { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sylvie-app .tree-art, .sylvie-app .stage .node,
+  .sylvie-app .sylvie-thinking-dots i { animation: none !important; }
+}
+
+/* Keep all four knowledge-tree shortcuts clickable above the home dock. */
+.sylvie-app .stage .root-nav { bottom: 76px !important; z-index: 12; }
+.sylvie-app .assistant-fab { bottom: 125px !important; }
+
+
+/* Sylvie Chatroom Beautification: a real conversation branch, not a CSS editor modal. */
+.sylvie-app .sylvie-confirm-actions button:disabled { opacity: .38; cursor: not-allowed; }
+.sylvie-app .sylvie-chat-theme-preview {
+  width: min(100%, 550px); max-height: min(91%, 780px);
+}
+.sylvie-app .sylvie-theme-preview-note {
+  flex: none; margin: 0; padding: 11px 16px 4px;
+  color: #777; font-size: 10px; line-height: 1.6;
+}
+.sylvie-app .sylvie-theme-frame {
+  flex: 1 1 auto; width: calc(100% - 28px); height: 245px; min-height: 180px;
+  margin: 12px 14px; border: 1px solid #e3e3e3; border-radius: 16px;
+  background: #fff; overflow: hidden;
+}
+.sylvie-app .sylvie-theme-code {
+  box-sizing: border-box; flex: 0 1 auto; min-height: 0; max-height: 135px;
+  width: calc(100% - 28px); margin: 0 14px; padding: 11px;
+  border: 1px solid #eee; border-radius: 12px; background: #fafafa;
+  color: #555; font: 10px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace;
+  white-space: pre-wrap; word-break: break-word; overflow-y: auto;
+}
+@media (max-width: 600px) {
+  .sylvie-app .sylvie-chat-theme-preview { max-height: 85%; }
+  .sylvie-app .sylvie-theme-frame { min-height: 180px; }
+}
+
+/* Sylvie v3: model-authored choice cards and full-size Whatever Messages preview. */
+.sylvie-app .sylvie-choice-card { width: min(100%, 560px); max-width: calc(100% - 35px); }
+.sylvie-app .sylvie-choice-question { display: block; font-size: 12px; line-height: 1.7; margin-bottom: 12px; }
+.sylvie-app .sylvie-choice-options { display: flex; flex-direction: column; gap: 8px; }
+.sylvie-app .sylvie-choice-option {
+  width: 100%; display: flex; align-items: center; gap: 12px; min-height: 54px;
+  padding: 10px 14px; border: 1px solid #e4e4e4; border-radius: 15px;
+  background: #fff; color: #222; text-align: left; cursor: pointer;
+  transition: border-color .18s ease, background .18s ease;
+}
+.sylvie-app .sylvie-choice-option:hover, .sylvie-app .sylvie-choice-option:focus-visible,
+.sylvie-app .sylvie-choice-option.is-selected { border-color: #333; background: #f7f7f7; }
+.sylvie-app .sylvie-choice-option:disabled { opacity: .7; cursor: default; }
+.sylvie-app .sylvie-choice-number { font-size: 10px; color: #9b9b9b; font-variant-numeric: tabular-nums; }
+.sylvie-app .sylvie-choice-copy { display: flex; flex-direction: column; min-width: 0; gap: 3px; flex: 1; font-size: 11px; font-weight: 600; }
+.sylvie-app .sylvie-choice-copy small { display: block; color: #888; font-weight: 400; font-size: 10px; line-height: 1.5; }
+.sylvie-app .sylvie-choice-finish { margin-top: 10px; padding: 9px 17px; background: #171717; color: white; border: 0; border-radius: 999px; font-size: 11px; }
+.sylvie-app .sylvie-choice-complete { display: block; padding-top: 9px; font-size: 9px; color: #909090; }
+
+.sylvie-app .sylvie-open-real-preview {
+  display: block; width: 100%; margin: 13px 0 0; padding: 11px 14px;
+  border: 1px solid #d5d5d5; border-radius: 999px; background: #fff;
+  color: #333; font-size: 11px; font-weight: 600; text-align: center;
+}
+.sylvie-app .sylvie-open-real-preview[hidden] { display: none !important; }
+.sylvie-app .sylvie-live-preview-mask { inset: 0; z-index: 70; padding: 0; background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.sylvie-app .sylvie-live-preview-card {
+  position: relative; width: 100%; height: 100%; max-height: 100%; min-height: 0;
+  border: 0; border-radius: 0; box-shadow: none; overflow: hidden;
+}
+.sylvie-app .sylvie-live-preview-card .sylvie-panel-head { padding: 14px 16px 11px; }
+.sylvie-app .sylvie-live-preview-card .sylvie-theme-preview-note { padding: 8px 16px; font-size: 10px; }
+.sylvie-app .sylvie-live-theme-frame {
+  display: block; box-sizing: border-box; flex: 1 1 auto; width: 100%; height: 0;
+  min-height: 0; max-height: none; margin: 0; border: 0; border-radius: 0;
+  background: #fff; overflow: hidden;
+}
+.sylvie-app .sylvie-preview-css-details { flex: none; max-height: 30%; min-height: 0; border-top: 1px solid #eaeaea; background: #fafafa; }
+.sylvie-app .sylvie-preview-css-details > summary { padding: 7px 16px; font-size: 10px; color: #777; cursor: pointer; }
+.sylvie-app .sylvie-preview-css-details .sylvie-theme-code { width: calc(100% - 32px); max-height: 120px; margin: 0 16px 8px; }
+.sylvie-app .sylvie-live-preview-card .sylvie-dialog-actions { padding: 10px 16px max(12px, env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 760px) {
+  .sylvie-app .sylvie-live-preview-card { max-height: 100% !important; }
+  .sylvie-app .sylvie-open-real-preview { margin-top: 10px; }
+  .sylvie-app .sylvie-live-preview-card .sylvie-panel-head { padding-top: max(16px, env(safe-area-inset-top, 0px)); }
+}
+
+/* SYLVIE_TREE_BLOOM_V4: larger branch cards, visible connectors, replayable tree growth. */
+.sylvie-app .stage .node {
+  z-index: 8;
+  min-width: 151px;
+  height: 49px;
+  padding: 0 12px 0 10px;
+  gap: 9px;
+  border-radius: 14px;
+  overflow: visible;
+}
+.sylvie-app .stage .node:after {
+  z-index: 12;
+  width: 10px;
+  height: 10px;
+  border: 1.4px solid #444;
+  background: #fff;
+  box-shadow: 0 0 0 3px #fff, 0 2px 5px rgba(0,0,0,.1);
+}
+.sylvie-app .stage .node.left:after { right: -6px; }
+.sylvie-app .stage .node.right:after { left: -6px; }
+.sylvie-app .stage .node:hover,
+.sylvie-app .stage .node:focus-visible,
+.sylvie-app .stage .node.selected { z-index: 16; }
+.sylvie-app .stage .node.selected:after { background: #222; border-color: #222; }
+.sylvie-app .stage .node-icon { width: 27px; height: 27px; border-radius: 9px; }
+.sylvie-app .stage .node-icon svg { width: 15px; height: 15px; }
+.sylvie-app .stage .node-label b { font-size: 10px; }
+.sylvie-app .stage .node-label small { font-size: 6px; }
+.sylvie-app .stage .node-index { font-size: 8px; }
+
+/* The original SVG is revealed from its roots; branches bloom in matching order. */
+.sylvie-app .tree-art {
+  animation: sylvie-tree-rise 2.55s cubic-bezier(.2,.76,.16,1) both;
+}
+.sylvie-app .stage .node { animation-duration: .65s; }
+.sylvie-app .stage .n-character { animation-delay: .58s; }
+.sylvie-app .stage .n-regex { animation-delay: .7s; }
+.sylvie-app .stage .n-library { animation-delay: .88s; }
+.sylvie-app .stage .n-memory { animation-delay: 1.06s; }
+.sylvie-app .stage .n-sticker { animation-delay: 1.24s; }
+.sylvie-app .stage .n-chat { animation-delay: 1.42s; }
+.sylvie-app .stage .n-world { animation-delay: 1.62s; }
+.sylvie-app .stage .n-prompt { animation-delay: 1.8s; }
+@keyframes sylvie-tree-replay {
+  0% { opacity: .04; clip-path: inset(100% 0 0); }
+  14% { opacity: 1; }
+  100% { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+@keyframes sylvie-node-replay {
+  from { opacity: 0; filter: blur(3px); clip-path: inset(100% 0 0); }
+  to { opacity: 1; filter: none; clip-path: inset(0 0 0 0); }
+}
+.sylvie-app .stage.sylvie-growth-replaying .tree-art {
+  animation: sylvie-tree-replay 2.55s cubic-bezier(.2,.76,.16,1) both !important;
+}
+.sylvie-app .stage.sylvie-growth-replaying .node {
+  animation-name: sylvie-node-replay !important;
+  animation-duration: .65s !important;
+  animation-fill-mode: both !important;
+}
+.sylvie-app .dock-actions .sylvie-replay-growth { white-space: nowrap; }
+
+/* Make the existing Sylvie conversation shortcut visible on touch devices. */
+@media (max-width: 850px) {
+  .sylvie-app .stage .node {
+    min-width: 128px;
+    height: 45px;
+    gap: 7px;
+    padding: 0 9px;
+  }
+  .sylvie-app .stage .node-icon { width: 25px; height: 25px; }
+}
+@media (max-width: 600px) {
+  .sylvie-app .stage .node {
+    width: clamp(108px, 31vw, 126px);
+    min-width: 0;
+    height: 43px;
+    padding: 0 7px;
+    gap: 5px;
+    border-radius: 12px;
+  }
+  .sylvie-app .stage .node-icon { width: 23px; height: 23px; flex: 0 0 23px; border-radius: 8px; }
+  .sylvie-app .stage .node-icon svg { width: 12px; height: 12px; }
+  .sylvie-app .stage .node-label b { font-size: 10px; }
+  .sylvie-app .stage .node-label small { font-size: 5px; letter-spacing: .07em; }
+  .sylvie-app .stage .node-index { font-size: 7px; }
+  .sylvie-app .assistant-fab {
+    display: flex !important;
+    z-index: 19;
+    right: 10px;
+    top: 156px;
+    bottom: auto !important;
+    height: 37px;
+    padding: 0 11px 0 6px;
+    gap: 6px;
+    box-shadow: 0 7px 20px rgba(0,0,0,.09);
+  }
+  .sylvie-app .stage .root-nav { bottom: 60px !important; }
+  .sylvie-app .dock-actions { gap: 4px; }
+  .sylvie-app .dock-actions button { padding: 0 7px; }
+}
+@media (max-width: 420px) {
+  .sylvie-app .dock-status { display: none; }
+  .sylvie-app .dock { justify-content: flex-end; }
+  .sylvie-app .dock-actions button { height: 25px; font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sylvie-app .stage.sylvie-growth-replaying .tree-art,
+  .sylvie-app .stage.sylvie-growth-replaying .node { animation: none !important; }
+}
+
+
+/* SYLVIE_STANDALONE_ORB_V5 — truly independent from the knowledge tree and preview. */
+.sylvie-floating-companion { position: static; pointer-events: none; }
+.sylvie-floating-companion .sylvie-floating-trigger {
+  position: fixed; z-index: 2147483548;
+  right: 14px; bottom: calc(108px + env(safe-area-inset-bottom, 0px));
+  width: 49px; height: 49px; display: grid; place-items: center;
+  padding: 0; border: 1px solid rgba(255,255,255,.4); border-radius: 50%;
+  background: #1b1b1b; color: white; box-shadow: 0 4px 15px #0002;
+  touch-action: none; -webkit-tap-highlight-color: transparent; cursor: grab; pointer-events: auto;
+}
+.sylvie-floating-companion .sylvie-floating-trigger svg {
+  width: 26px; height: 26px; fill: none; stroke: currentColor;
+  stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round;
+}
+.sylvie-floating-companion .sylvie-floating-window {
+  position: fixed; z-index: 2147483549; width: min(370px, calc(100vw - 20px));
+  height: min(450px, calc(100dvh - 90px));
+  display: flex; flex-direction: column; overflow: hidden; pointer-events: auto;
+  background: #fff; border: 1px solid #e4e4e4; border-radius: 22px;
+  box-shadow: 0 12px 38px rgba(0,0,0,.16);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #222; box-sizing: border-box;
+}
+.sylvie-floating-companion .sylvie-floating-window[hidden],
+.sylvie-floating-companion .sylvie-floating-composer[hidden] { display: none !important; }
+.sylvie-floating-companion .sylvie-floating-header {
+  flex: none; display: flex; align-items: center; justify-content: space-between; gap: 7px;
+  min-height: 51px; padding: 8px 11px; border-bottom: 1px solid #efefef;
+}
+.sylvie-floating-companion .sylvie-floating-title { font-size: 13px; font-weight: 700; letter-spacing: -.02em; }
+.sylvie-floating-companion .sylvie-floating-title small { display: block; font-size: 7px; color: #999; letter-spacing: .12em; font-weight: 500; }
+.sylvie-floating-companion .sylvie-floating-head-actions { display: flex; gap: 5px; }
+.sylvie-floating-companion .sylvie-floating-head-actions button {
+  border: 1px solid #e1e1e1; background: white; color: #555; font-size: 10px;
+  padding: 7px 8px; border-radius: 999px; cursor: pointer;
+}
+.sylvie-floating-companion .sylvie-floating-thread {
+  flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  padding: 14px 12px; display: flex; flex-direction: column; gap: 9px;
+}
+.sylvie-floating-companion .sylvie-floating-msg {
+  box-sizing: border-box; margin: 0; max-width: 91%; white-space: pre-wrap; overflow-wrap: anywhere;
+  font-size: 12px; line-height: 1.65; padding: 9px 11px;
+  border: 1px solid #eaeaea; border-radius: 14px; background: #fafafa;
+}
+.sylvie-floating-companion .sylvie-floating-msg.is-user { margin-left: auto; background: #1b1b1b; border-color: #1b1b1b; color: white; }
+.sylvie-floating-companion .sylvie-floating-composer { display: flex; flex: none; gap: 7px; align-items: flex-end; padding: 10px; border-top: 1px solid #efefef; }
+.sylvie-floating-companion .sylvie-floating-composer textarea {
+  flex: 1; min-width: 0; height: 41px; max-height: 92px; resize: vertical;
+  border: 1px solid #e5e5e5; border-radius: 13px; outline: 0;
+  font: 12px/1.5 inherit; color: #222; padding: 10px;
+}
+.sylvie-floating-companion .sylvie-floating-composer button,
+.sylvie-floating-companion .sylvie-floating-lock button {
+  flex: none; height: 40px; padding: 0 12px; color: #fff;
+  border: 0; border-radius: 12px; background: #1b1b1b; font-size: 11px;
+}
+.sylvie-floating-companion .sylvie-floating-composer button:disabled { opacity: .45; }
+.sylvie-floating-companion .sylvie-floating-lock { display: flex; flex-direction: column; gap: 10px; padding: 20px; }
+.sylvie-floating-companion .sylvie-floating-lock p { margin: 0 0 4px; font-size: 12px; color: #666; }
+.sylvie-floating-companion .sylvie-floating-lock input { border: 1px solid #ddd; border-radius: 12px; height: 42px; padding: 0 10px; font-size: 13px; }
+.sylvie-floating-companion .sylvie-floating-lock small { color: #bc6262; font-size: 10px; }
+@media(max-width:600px) { .sylvie-floating-companion .sylvie-floating-trigger { right: 11px; bottom: calc(113px + env(safe-area-inset-bottom, 0px)); } }
+@media(prefers-reduced-motion: reduce) { .sylvie-floating-companion * { animation: none !important; transition: none !important; } }
+
+/* Lightweight default: the knowledge tree grows only when the user taps replay. */
+.sylvie-app .stage:not(.sylvie-growth-replaying) .tree-art,
+.sylvie-app .stage:not(.sylvie-growth-replaying) .node {
+  animation: none !important; opacity: 1 !important; filter: none !important; clip-path: none !important;
+}
+
+/* The independent orb replaces the shortcut embedded in the expensive tree viewport. */
+.sylvie-app .assistant-fab { display: none !important; }
+/* Replay uses transform/opacity, not SVG-wide animated clip paths or filters. */
+@keyframes sylvie-tree-light-rise {
+  from { opacity: .1; transform: scaleY(.06); }
+  to { opacity: 1; transform: scaleY(1); }
+}
+@keyframes sylvie-node-light-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.sylvie-app .stage.sylvie-growth-replaying .tree-art {
+  transform-origin: 50% 100%; animation: sylvie-tree-light-rise 1.65s ease-out both !important;
+}
+.sylvie-app .stage.sylvie-growth-replaying .node {
+  animation-name: sylvie-node-light-rise !important;
+  animation-duration: .4s !important;
+  filter: none !important; clip-path: none !important;
+}
+
+
+/* The floating toggle inherits the same rounded shortcut style as recent tasks and favorites. */
+.sylvie-app .root-nav .sylvie-orb-switch { flex: 0 0 auto; }
+.sylvie-app .root-nav .sylvie-orb-state {
+  width: 5px; height: 5px; flex: 0 0 5px;
+  border-radius: 50%; background: #cacaca;
+}
+.sylvie-app .root-nav .sylvie-orb-switch[aria-pressed="true"] { border-color: #999; }
+.sylvie-app .root-nav .sylvie-orb-switch[aria-pressed="true"] .sylvie-orb-state { background: #232323; }
+.sylvie-app .root-nav .sylvie-orb-switch:disabled { opacity: .55; }
+/* Assistant replies are frameless; user messages keep their original dark capsule. */
+.sylvie-floating-companion .sylvie-floating-msg.is-assistant {
+  border: 0; box-shadow: none; background: #f8f8f8;
+}
+
+/* Sylvie orb: shared full-screen CSS proposal, preview and safe rich-text rendering. */
+.sylvie-floating-companion .sylvie-floating-msg.is-assistant { border: 0; box-shadow: none; }
+.sylvie-floating-companion .sylvie-floating-msg mark { background: #e9e5dd; color: #1d1d1d; border-radius: 3px; padding: 0 2px; }
+.sylvie-floating-companion .sylvie-floating-msg strong { font-weight: 750; }
+.sylvie-floating-companion .sylvie-floating-approval,
+.sylvie-floating-companion .sylvie-floating-choices { flex: none; padding: 12px; border: 1px solid #e6e6e6; border-radius: 15px; background: #fff; font-size: 12px; line-height: 1.65; }
+.sylvie-floating-companion .sylvie-floating-approval p { white-space: pre-wrap; margin: 7px 0; color: #777; }
+.sylvie-floating-companion .sylvie-floating-approval-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 9px 0; }
+.sylvie-floating-companion .sylvie-floating-approval button,
+.sylvie-floating-companion .sylvie-floating-choices button { border: 1px solid #e5e5e5; background: #fff; color: #222; border-radius: 999px; padding: 7px 10px; font: inherit; cursor: pointer; }
+.sylvie-floating-companion .sylvie-floating-approval button:disabled,
+.sylvie-floating-companion .sylvie-floating-choices button:disabled { opacity: .45; }
+.sylvie-floating-companion .sylvie-floating-choices { display: flex; flex-direction: column; gap: 7px; }
+.sylvie-floating-companion .sylvie-floating-choices button.selected { border-color: #222; background: #f3f3f3; }
+.sylvie-floating-preview-mask { position: fixed; inset: 0; z-index: 2147483646; background: #0008; display: flex; justify-content: center; align-items: center; padding: 12px; box-sizing: border-box; }
+.sylvie-floating-preview-card { display: flex; flex-direction: column; width: min(100%, 510px); height: min(92dvh, 860px); min-height: 0; border-radius: 18px; background: white; padding: 10px; gap: 8px; box-sizing: border-box; }
+.sylvie-floating-preview-card header { display: flex; justify-content: space-between; align-items: center; padding: 4px; }
+.sylvie-floating-preview-card header button { border: 1px solid #ddd; background: white; padding: 7px 15px; border-radius: 999px; }
+.sylvie-floating-preview-card small { color: #888; font-size: 11px; }
+.sylvie-floating-preview-card iframe { flex: 1; min-height: 0; width: 100%; border: 1px solid #eee; border-radius: 12px; background: white; }
+
+/* Shared fenced code panel: works in the full assistant and standalone orb. */
+.sylvie-app .sylvie-rich-code-block,
+.sylvie-floating-companion .sylvie-rich-code-block {
+  box-sizing: border-box; min-width: 0; width: 100%; max-width: 100%;
+  margin: 8px 0 12px; overflow: hidden; border-radius: 11px;
+  border: 1px solid #dedede; background: #f7f7f7; color: #222;
+}
+.sylvie-app .sylvie-rich-code-label,
+.sylvie-floating-companion .sylvie-rich-code-label {
+  padding: 6px 11px; border-bottom: 1px solid #e4e4e4;
+  color: #666; background: #f0f0f0;
+  font: 600 10px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.sylvie-app .sylvie-rich-code-block pre,
+.sylvie-floating-companion .sylvie-rich-code-block pre {
+  display: block; box-sizing: border-box; margin: 0; padding: 10px 11px;
+  max-width: 100%; overflow-x: auto; overflow-y: hidden;
+  white-space: pre; overflow-wrap: normal; word-break: normal; tab-size: 2;
+  font: 11px/1.65 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.sylvie-app .sylvie-rich-code-block pre code,
+.sylvie-floating-companion .sylvie-rich-code-block pre code {
+  display: block; padding: 0; margin: 0; border-radius: 0;
+  color: inherit; background: transparent; font: inherit;
+  white-space: inherit; overflow-wrap: normal; word-break: normal;
+}
+
+/* Quoted lines use only subtle text contrast; no callout box or vertical rule. */
+.sylvie-app .sylvie-rich-quote,
+.sylvie-floating-companion .sylvie-rich-quote {
+  display: block; max-width: 100%; margin: 2px 0; padding: 0;
+  border: 0; border-radius: 0; background: transparent;
+  box-shadow: none; color: #777; font: inherit; line-height: inherit;
+}
+.sylvie-app .user-message .sylvie-rich-quote,
+.sylvie-floating-companion .sylvie-floating-msg.is-user .sylvie-rich-quote {
+  border: 0; background: transparent; color: rgba(255,255,255,.76);
+}
+/* Circular SVG send/stop control, isolated to the Sylvie floating composer. */
+.sylvie-floating-companion .sylvie-floating-composer button[type="submit"] {
+  display: grid; place-items: center; width: 41px; min-width: 41px;
+  height: 41px; padding: 0; border-radius: 50%;
+  color: white; background: #1b1b1b;
+}
+.sylvie-floating-companion .sylvie-floating-composer button[type="submit"] svg {
+  display: block; width: 19px; height: 19px;
+}
+.sylvie-floating-companion .sylvie-floating-composer button[type="submit"] .sylvie-orb-icon-stop { display: none; }
+.sylvie-floating-companion .sylvie-floating-composer button[type="submit"].is-stopping .sylvie-orb-icon-stop { display: block; }
+.sylvie-floating-companion .sylvie-floating-composer button[type="submit"].is-stopping .sylvie-orb-icon-send { display: none; }
+/* In-app preview navigates to the real chat; only a compact return bar is overlaid. */
+.sylvie-real-preview-bar {
+  position: fixed; z-index: 2147483500; top: calc(49px + env(safe-area-inset-top, 0px));
+  right: 12px; display: flex; align-items: center; gap: 9px;
+  max-width: calc(100vw - 24px); box-sizing: border-box;
+  padding: 5px 6px 5px 11px; border: 1px solid #ddd;
+  border-radius: 999px; background: rgba(255,255,255,.96);
+  box-shadow: 0 3px 14px rgba(0,0,0,.09); color: #666;
+  font: 10px/1.3 -apple-system, BlinkMacSystemFont, sans-serif;
+}
+.sylvie-real-preview-bar button {
+  flex: none; padding: 7px 11px; border: 0; border-radius: 999px;
+  background: #202020; color: white; font: 600 10px/1.3 -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Historic messages are mounted in small pages on upward scroll. */
+.sylvie-app .sylvie-history-hint {
+  padding: 11px 16px; margin: 2px auto 12px;
+  text-align: center; font-size: 10px; line-height: 1.6;
+  color: #969696; user-select: none;
+}
+
+/* Sylvie orb follows the trigger and never overlays it when the viewport is narrow. */
+.sylvie-floating-companion .sylvie-floating-trigger { z-index: 2147483550; }
+.sylvie-floating-companion .sylvie-floating-window { z-index: 2147483549; min-height: 0; }
+
+/* Pause the entire tree using a single state change, instead of per-SVG inline writes. */
+.sylvie-app .stage.sylvie-growth-paused .tree-art,
+.sylvie-app .stage.sylvie-growth-paused .tree-art *,
+.sylvie-app .stage.sylvie-growth-paused .node { animation-play-state: paused !important; }
+
+/* Quiet touch feedback: only compositor-friendly transform and opacity. */
+@media (prefers-reduced-motion: no-preference) {
+  .sylvie-app button:not(:disabled),
+  .sylvie-floating-companion button:not(:disabled),
+  .sylvie-app .sylvie-panel-item,
+  .sylvie-app .message-bubble {
+    transition: transform 130ms cubic-bezier(.22,.8,.23,1), opacity 130ms ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .sylvie-app button:not(:disabled):active,
+  .sylvie-floating-companion button:not(:disabled):active,
+  .sylvie-app .sylvie-panel-item:active { transform: scale(.96); opacity: .84; }
+  .sylvie-app .stage .node:active { transform: translateY(-50%) scale(.97); opacity: .88; }
+  .sylvie-app .message-bubble:active { transform: scale(.992); opacity: .93; }
+  .sylvie-floating-companion .sylvie-floating-trigger:active { transform: scale(.93); }
+}
+
+/* 去掉知识树叶子和颗粒的无限动画，位置和样式不变 */
+.sylvie-app .tree-art .leaf,
+.sylvie-app .tree-art .grain {
+  animation: none !important;
+}
+
+/* 自己消息的编辑框居中弹出，不从底部升起 */
+.sylvie-app .sylvie-center-mask { align-items: center; }
+.sylvie-app .sylvie-center-mask .sylvie-panel-card { border-radius: 22px; max-height: min(80%, 560px); }
